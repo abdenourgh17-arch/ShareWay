@@ -1,3 +1,4 @@
 config/config.php
 .vscode/
-Thumbs?db
+Thumbs.db
+CLAUDE.md
