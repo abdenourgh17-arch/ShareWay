@@ -1,0 +1,22 @@
+ShareWay/
+├── public/              ← seul dossier accessible depuis le navigateur
+│   ├── index.php        ← point d'entrée unique (front controller)
+│   ├── css/
+│   ├── js/
+│   └── img/
+├── app/
+│   ├── controllers/     ← reçoivent la demande et décident quoi faire
+│   ├── models/          ← parlent à la base de données
+│   ├── views/           ← le HTML affiché
+│   └── core/            ← le moteur : Router, Database, Controller de base
+├── config/
+│   ├── config.example.php  ← modèle (envoyé sur GitHub)
+│   └── config.php          ← tes vrais identifiants (PAS envoyé sur GitHub)
+├── database/
+│   ├── schema.sql       ← création des tables
+│   └── seed.sql         ← données de test
+├── install/
+│   └── install.php      ← initialise la BDD
+├── .gitignore
+├── CLAUDE.md
+└── README.md
