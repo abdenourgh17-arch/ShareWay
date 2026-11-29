@@ -5,12 +5,17 @@
 USE shareway;
 
 -- On vide les tables pour pouvoir relancer ce fichier sans erreur
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE avis;
-TRUNCATE TABLE reservations;
-TRUNCATE TABLE trajets;
-TRUNCATE TABLE utilisateurs;
-SET FOREIGN_KEY_CHECKS = 1;
+-- Vider les tables (enfants d'abord, parents ensuite)
+DELETE FROM avis;
+DELETE FROM reservations;
+DELETE FROM trajets;
+DELETE FROM utilisateurs;
+
+-- Remettre les compteurs AUTO_INCREMENT à 1
+ALTER TABLE avis AUTO_INCREMENT = 1;
+ALTER TABLE reservations AUTO_INCREMENT = 1;
+ALTER TABLE trajets AUTO_INCREMENT = 1;
+ALTER TABLE utilisateurs AUTO_INCREMENT = 1;
 
 -- -----------------------------------------
 -- Utilisateurs (mot de passe pour tous : password123)
