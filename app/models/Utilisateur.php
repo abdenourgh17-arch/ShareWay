@@ -13,14 +13,15 @@ class Utilisateur
         return $utilisateur ?: null; // fetch() renvoie false si rien trouvé
     }
 
-    public static function creer(string $nom, string $prenom, string $email, string $motDePasse): int
+    // $telephone est facultatif : une chaîne vide est enregistrée comme NULL
+    public static function creer(string $nom, string $prenom, string $email, string $motDePasse, string $telephone = ''): int
     {
-        $sql = 'INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe) VALUES (?, ?, ?, ?)';
+        $sql = 'INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe, telephone) VALUES (?, ?, ?, ?, ?)';
         $pdo = Database::getConnection();
         $requete = $pdo->prepare($sql);
 
         // On ne stocke JAMAIS le mot de passe en clair
-        $requete->execute([$nom, $prenom, $email, password_hash($motDePasse, PASSWORD_DEFAULT)]);
+        $requete->execute([$nom, $prenom, $email, password_hash($motDePasse, PASSWORD_DEFAULT), $telephone !== '' ? $telephone : null]);
 
         return (int) $pdo->lastInsertId();
     }

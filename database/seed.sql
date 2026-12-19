@@ -1,10 +1,11 @@
 -- =========================================
 --  ShareWay - Données de test
+--  Les dates sont calculées à partir d'aujourd'hui (CURDATE()),
+--  donc il y a toujours des trajets à venir, quel que soit le jour de l'installation.
 -- =========================================
 
 USE shareway;
 
--- On vide les tables pour pouvoir relancer ce fichier sans erreur
 -- Vider les tables (enfants d'abord, parents ensuite)
 DELETE FROM avis;
 DELETE FROM reservations;
@@ -29,14 +30,21 @@ INSERT INTO utilisateurs (id, nom, prenom, email, mot_de_passe, telephone, bio) 
 
 -- -----------------------------------------
 -- Trajets
+-- TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL n DAY), 'HH:MM:SS') = dans n jours à cette heure
 -- -----------------------------------------
 INSERT INTO trajets (id, conducteur_id, ville_depart, ville_arrivee, date_depart, places_total, places_disponibles, prix, description, statut) VALUES
-(1, 1, 'Paris', 'Lyon', '2026-12-15 08:00:00', 3, 1, 25.00, 'Départ porte d''Italie, pause café à mi-chemin.', 'ouvert'),
-(2, 2, 'Marseille', 'Nice', '2026-12-18 14:30:00', 4, 4, 18.50, 'Trajet par l''autoroute.', 'ouvert'),
-(3, 3, 'Lille', 'Bruxelles', '2026-12-20 09:00:00', 2, 0, 12.00, NULL, 'complet'),
-(4, 1, 'Toulouse', 'Bordeaux', '2026-11-10 07:30:00', 3, 1, 20.00, 'Départ gare Matabiau.', 'termine'),
-(5, 4, 'Nantes', 'Rennes', '2026-12-22 17:00:00', 3, 3, 10.00, 'Retour du travail, flexible sur le lieu de dépose.', 'ouvert'),
-(6, 5, 'Lyon', 'Grenoble', '2026-12-05 10:00:00', 2, 2, 9.00, NULL, 'annule');
+(1, 1, 'Paris', 'Lyon', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 2 DAY), '08:00:00'), 3, 1, 25.00, 'Départ porte d''Italie, pause café à mi-chemin.', 'ouvert'),
+(2, 2, 'Marseille', 'Nice', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '14:30:00'), 4, 4, 18.50, 'Trajet par l''autoroute.', 'ouvert'),
+(3, 3, 'Lille', 'Bruxelles', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 4 DAY), '09:00:00'), 2, 0, 12.00, NULL, 'complet'),
+(4, 1, 'Toulouse', 'Bordeaux', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 10 DAY), '07:30:00'), 3, 1, 20.00, 'Départ gare Matabiau.', 'termine'),
+(5, 4, 'Nantes', 'Rennes', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 5 DAY), '17:00:00'), 3, 3, 10.00, 'Retour du travail, flexible sur le lieu de dépose.', 'ouvert'),
+(6, 5, 'Lyon', 'Grenoble', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 6 DAY), '10:00:00'), 2, 2, 9.00, NULL, 'annule'),
+(7, 2, 'Lyon', 'Paris', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 5 DAY), '18:00:00'), 3, 3, 27.00, 'Retour sur Paris en fin de journée, deux pauses prévues.', 'ouvert'),
+(8, 3, 'Bordeaux', 'Toulouse', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 7 DAY), '09:30:00'), 4, 4, 17.00, 'Voiture spacieuse, grand coffre.', 'ouvert'),
+(9, 5, 'Ajaccio', 'Bastia', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 1 DAY), '07:45:00'), 3, 2, 12.00, 'Par la route territoriale, arrivée vers 10h30.', 'ouvert'),
+(10, 4, 'Bastia', 'Corte', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '16:00:00'), 3, 3, 6.00, 'Idéal pour les étudiants de l''université de Corse.', 'ouvert'),
+(11, 1, 'Paris', 'Lille', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 8 DAY), '07:00:00'), 4, 4, 18.00, NULL, 'ouvert'),
+(12, 3, 'Montpellier', 'Marseille', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 9 DAY), '13:00:00'), 2, 2, 13.50, 'Trajet direct, pas de détour.', 'ouvert');
 
 -- -----------------------------------------
 -- Réservations
@@ -48,7 +56,8 @@ INSERT INTO reservations (trajet_id, passager_id, nb_places, statut) VALUES
 (3, 5, 2, 'confirmee'),
 (4, 4, 1, 'confirmee'),
 (4, 5, 1, 'confirmee'),
-(5, 2, 1, 'refusee');
+(5, 2, 1, 'refusee'),
+(9, 1, 1, 'confirmee');
 
 -- -----------------------------------------
 -- Avis (seulement sur le trajet terminé n°4)

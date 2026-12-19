@@ -1,88 +1,98 @@
 /* ===== Base ===== */
-* { box-sizing: border-box; }
+* { box-sizing: border-box; } /* la largeur inclut padding et bordure */
 
 body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f6f8;
-    color: #222;
+    margin: 0;                                  /* enlève la marge par défaut du navigateur */
+    min-height: 100vh;                          /* au moins toute la hauteur de l'écran */
+    font-family: Arial, Helvetica, sans-serif;  /* police du site */
+    color: #222;                                /* couleur du texte (gris très foncé) */
+    /* Image de fond : paysage qui reste fixe quand on fait défiler */
+    background-color: #f4f6f8;                  /* couleur de secours si l'image ne charge pas */
+    background-image:
+        url("../img/background.jpg");           /* chemin de l'image (depuis le dossier css) */
+    background-size: cover;                     /* l'image remplit tout l'écran */
+    background-position: center bottom;         /* on garde le bas visible (la route) */
+    background-repeat: no-repeat;               /* l'image n'est pas répétée */
+    background-attachment: fixed;               /* l'image ne bouge pas au défilement */
 }
 
-a { color: #0b7a75; }
+a { color: #0b7a75; } /* couleur des liens (vert-bleu du site) */
 
 /* ===== En-tête ===== */
 .entete {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 15px 30px;
-    background: #0b7a75;
+    display: flex;                   /* logo et menu sur une ligne */
+    justify-content: space-between;  /* logo à gauche, menu à droite */
+    align-items: center;             /* centrés verticalement */
+    flex-wrap: wrap;                 /* passe à la ligne sur petit écran */
+    gap: 10px;                       /* espace entre logo et menu */
+    padding: 15px 30px;              /* marge intérieure (haut/bas, gauche/droite) */
+    background: #0b7a75;             /* fond vert-bleu */
 }
 
-.entete a { color: white; text-decoration: none; margin-left: 15px; }
-.entete .logo { font-size: 1.5em; font-weight: bold; margin-left: 0; }
+.entete a { color: white; text-decoration: none; margin-left: 15px; } /* liens blancs, non soulignés, espacés */
+.entete .logo { font-size: 1.5em; font-weight: bold; margin-left: 0; } /* logo plus grand et en gras */
 
 /* ===== Contenu ===== */
-.contenu { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+.contenu { max-width: 1000px; margin: 30px auto; padding: 0 20px; } /* largeur max, centré sur la page */
 
 /* ===== Messages ===== */
-.message { background: #d4edda; color: #155724; padding: 10px 15px; border-radius: 6px; }
-.erreur  { background: #f8d7da; color: #721c24; padding: 10px 15px; border-radius: 6px; }
+.message { background: #d4edda; color: #155724; padding: 10px 15px; border-radius: 6px; } /* message de succès (vert) */
+.erreur  { background: #f8d7da; color: #721c24; padding: 10px 15px; border-radius: 6px; } /* message d'erreur (rouge) */
 
 /* ===== Recherche ===== */
-.recherche { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
-.recherche input { flex: 1; min-width: 150px; }
+.recherche { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; } /* champs côte à côte */
+.recherche input { flex: 1; min-width: 150px; } /* les champs se partagent la largeur */
 
 /* ===== Formulaires ===== */
-.formulaire { display: flex; flex-direction: column; gap: 12px; max-width: 450px; }
-.formulaire label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; }
+.formulaire { display: flex; flex-direction: column; gap: 12px; max-width: 450px; } /* champs les uns sous les autres */
+.formulaire label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; } /* texte au-dessus du champ */
 
 input, textarea {
-    padding: 9px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 1em;
-    font-family: inherit;
+    padding: 9px;               /* espace intérieur */
+    border: 1px solid #ccc;     /* bordure gris clair */
+    border-radius: 6px;         /* coins arrondis */
+    font-size: 1em;             /* même taille que le texte */
+    font-family: inherit;       /* même police que la page */
 }
 
 button, .bouton {
-    display: inline-block;
-    padding: 10px 18px;
-    background: #0b7a75;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 1em;
-    text-decoration: none;
-    cursor: pointer;
+    display: inline-block;      /* permet padding sur les liens .bouton */
+    padding: 10px 18px;         /* taille du bouton */
+    background: #075f1d;        /* fond vert-bleu */
+    color: white;               /* texte blanc */
+    border: none;               /* pas de bordure */
+    border-radius: 6px;         /* coins arrondis */
+    font-size: 1em;             /* taille du texte */
+    text-decoration: none;      /* pas de soulignement */
+    cursor: pointer;            /* curseur en forme de main */
 }
 
-button:hover, .bouton:hover { background: #095e5a; }
+button:hover, .bouton:hover { background: #095e5a; } /* plus foncé au survol */
 
 /* ===== Cartes de trajets ===== */
 .cartes {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+    display: grid;                                                /* disposition en grille */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* autant de colonnes que possible, 260px min */
+    gap: 20px;                                                    /* espace entre les cartes */
 }
 
 .carte {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
+    background: white;                           /* fond blanc */
+    padding: 20px;                               /* espace intérieur */
+    border-radius: 10px;                         /* coins arrondis */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);    /* légère ombre */
+    margin-bottom: 20px;                         /* espace sous la carte */
 }
 
-.carte h2 { margin-top: 0; font-size: 1.2em; }
-.prix { font-size: 1.3em; font-weight: bold; color: #0b7a75; }
+.carte h2 { margin-top: 0; font-size: 1.2em; } /* titre de carte sans marge en haut */
+.prix { font-size: 1.3em; font-weight: bold; color: #0b7a75; } /* prix mis en valeur */
 
 /* ===== Tableaux ===== */
-table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 30px; }
-th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
-th { background: #0b7a75; color: white; }
+table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 30px; } /* tableau pleine largeur, fond blanc */
+th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; } /* cellules espacées, ligne de séparation */
+th { background: #0b7a75; color: white; } /* en-têtes vert-bleu */
 
 /* ===== Pied de page ===== */
-.pied { text-align: center; color: #777; padding: 20px; }
+.pied { text-align: center; color: #777; padding: 20px; } /* texte centré et gris */
+
+ .recherche .bouton { background: #e67e22; } /* le bouton ne s'étire pas */
